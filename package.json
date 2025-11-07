@@ -1,0 +1,26 @@
+{
+  "name": "counter-subgraph",
+  "version": "1.0.0",
+  "description": "A simple counter subgraph example with demo contract",
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "create-local": "graph create --node http://localhost:8020/ counter-subgraph",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 counter-subgraph",
+    "remove-local": "graph remove --node http://localhost:8020/ counter-subgraph",
+    "prepare-abis": "mkdir -p abis && cp artifacts/contracts/Counter.sol/Counter.json abis/",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.4"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "^0.63.0",
+    "@graphprotocol/graph-ts": "^0.32.0",
+    "ethers": "^6.10.0"
+  }
+}

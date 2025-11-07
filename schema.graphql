@@ -1,0 +1,37 @@
+type CounterEntity @entity {
+  id: ID!
+  value: BigInt!
+  lastUpdatedAt: BigInt!
+  totalIncrements: BigInt!
+  totalDecrements: BigInt!
+  resets: BigInt!
+}
+
+type IncrementEvent @entity {
+  id: ID!
+  counter: CounterEntity!
+  newValue: BigInt!
+  caller: Bytes!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+
+type DecrementEvent @entity {
+  id: ID!
+  counter: CounterEntity!
+  newValue: BigInt!
+  caller: Bytes!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
+
+type ResetEvent @entity {
+  id: ID!
+  counter: CounterEntity!
+  caller: Bytes!
+  timestamp: BigInt!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}
